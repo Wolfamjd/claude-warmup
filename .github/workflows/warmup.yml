@@ -2,7 +2,12 @@ name: Claude Code Warmup
 
 on:
   schedule:
-    - cron: '0 6 * * *'  # 9:00 AM Riyadh (UTC+3), every day
+    # Riyadh time (UTC+3). Each ping lands ~20 min after the previous
+    # 5-hour window ends, so GitHub's start delay can't swallow it.
+    - cron: '0 6 * * *'    # 9:00 AM  -> window until 2:00 PM
+    - cron: '20 11 * * *'  # 2:20 PM  -> window until 7:20 PM
+    - cron: '40 16 * * *'  # 7:40 PM  -> window until 12:40 AM
+    - cron: '0 22 * * *'   # 1:00 AM  -> window until 6:00 AM (free 6-9 AM)
   workflow_dispatch: {}
 
 concurrency:
